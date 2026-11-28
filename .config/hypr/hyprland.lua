@@ -545,7 +545,13 @@ hl.window_rule({
     no_initial_focus = true,
 })
 
--- Tracker (dev build): open on a hidden special workspace.
+-- Tracker: normal launches open on the current workspace.
+-- The persistent special workspace stays available for development runs.
+-- To route dev builds to the hidden scratchpad again, either uncomment the
+-- window_rule below (then `hyprctl reload`), or move one window manually:
+--   hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:tracker", follow = false, window = "class:^(tracker)$" })'
+-- and show/hide it with:
+--   hyprctl dispatch 'hl.dsp.workspace.toggle_special("tracker")'
 -- The " silent" suffix is required: without it, mapping a window into a special
 -- workspace calls setSpecialWorkspace() and shows it (scratchpad behaviour).
 hl.workspace_rule({
@@ -553,11 +559,45 @@ hl.workspace_rule({
     persistent = true,
 })
 
+--[[
 hl.window_rule({
     name             = "tracker-dev-workspace",
     match            = { class = "^(tracker)$" },
     workspace        = "special:tracker silent",
     no_initial_focus = true,
 })
+--]]
+
+-- vinland-ui showroom (and its hot-reload host): open on a hidden special
+-- workspace so dev/test runs never steal focus or cover a game.
+-- Show/hide with: hyprctl dispatch 'hl.dsp.workspace.toggle_special("vinland")'
+hl.workspace_rule({
+    workspace  = "special:vinland",
+    persistent = true,
+})
+
+hl.window_rule({
+    name             = "vinland-showroom-dev-workspace",
+    match            = { class = "^(showroom|vinland-showroom|vui-hot.*)$" },
+    workspace        = "special:vinland silent",
+    no_initial_focus = true,
+})
+
+-- DreamCraft dev lane (bin/dreamcraft-dev, "DEV - " title): agent runs open on a
+-- hidden special workspace so they never steal focus or cover a game. The stable
+-- build (bin/dreamcraft) still opens normally.
+-- Show/hide with: hyprctl dispatch 'hl.dsp.workspace.toggle_special("dreamcraft")'
+hl.workspace_rule({
+    workspace  = "special:dreamcraft",
+    persistent = true,
+})
+
+hl.window_rule({
+    name             = "dreamcraft-dev-workspace",
+    match            = { title = "^(DEV - DreamCraft.*)$" },
+    workspace        = "special:dreamcraft silent",
+    no_initial_focus = true,
+})
+
 -- reload-test-1
 -- reload-test-2
