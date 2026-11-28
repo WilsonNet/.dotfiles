@@ -568,8 +568,10 @@ hl.window_rule({
 })
 --]]
 
--- vinland-ui showroom (and its hot-reload host): open on a hidden special
--- workspace so dev/test runs never steal focus or cover a game.
+-- vinland-ui showroom, examples and their hot-reload host: open on a hidden
+-- special workspace so dev/test runs never steal focus or cover a game.
+-- Under vui-hot the app id is the package name (e.g. "counter"), so the
+-- examples are listed by name.
 -- Show/hide with: hyprctl dispatch 'hl.dsp.workspace.toggle_special("vinland")'
 hl.workspace_rule({
     workspace  = "special:vinland",
@@ -578,7 +580,7 @@ hl.workspace_rule({
 
 hl.window_rule({
     name             = "vinland-showroom-dev-workspace",
-    match            = { class = "^(showroom|vinland-showroom|vui-hot.*)$" },
+    match            = { class = "^(showroom|vinland-showroom|vui-hot.*|counter|hello|textcompare)$" },
     workspace        = "special:vinland silent",
     no_initial_focus = true,
 })
